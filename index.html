@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11110f">
+    <meta name="description" content="A birthday card">
+    <title>Birthday Card</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="scene" aria-label="Birthday card">
+        <article class="letter" id="letter" aria-hidden="true">
+          <img src="dune.png" alt="Birthday card image">
+        </article>
+
+        <button class="envelope" id="envelope" type="button" aria-label="Open your birthday card" aria-expanded="false" aria-controls="letter">
+          <span class="envelope-back" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-front" aria-hidden="true"></span>
+          <span class="wax-seal" aria-hidden="true"><span>✦</span></span>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

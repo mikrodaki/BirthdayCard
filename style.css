@@ -1,0 +1,198 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  background: #11110f;
+  color: #f5efe3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --gold: #c9a65a;
+  --gold-light: #efd89a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(91 75 43 / 17%), transparent 48%),
+    #11110f;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: min(100%, 520px);
+  height: min(60vh, 480px);
+  min-height: 340px;
+  isolation: isolate;
+}
+
+.envelope {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: min(78vw, 370px);
+  aspect-ratio: 1.62;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 9px;
+}
+
+.envelope-back,
+.envelope-front,
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+}
+
+.envelope-back {
+  background: linear-gradient(145deg, #292825, #191917 70%);
+  box-shadow: 0 22px 50px rgb(0 0 0 / 48%), 0 1px 0 rgb(255 255 255 / 8%) inset;
+}
+
+.envelope-front {
+  z-index: 3;
+  overflow: hidden;
+  background: linear-gradient(138deg, transparent 49.7%, #242320 50%) left / 50.1% 100% no-repeat,
+    linear-gradient(222deg, transparent 49.7%, #201f1d 50%) right / 50.1% 100% no-repeat,
+    linear-gradient(180deg, #272623, #1d1c1a);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-front::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(32deg, transparent 49.7%, #302e29 50%) left bottom / 50.1% 100% no-repeat,
+    linear-gradient(-32deg, transparent 49.7%, #2a2824 50%) right bottom / 50.1% 100% no-repeat;
+  content: "";
+}
+
+.envelope-flap {
+  z-index: 4;
+  background: linear-gradient(160deg, #35322b, #24231f 70%);
+  clip-path: polygon(0 0, 100% 0, 50% 66%);
+  transform-origin: 50% 0;
+  transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1), z-index 0s 700ms;
+}
+
+.wax-seal {
+  position: absolute;
+  z-index: 5;
+  top: 48%;
+  left: 50%;
+  display: grid;
+  width: clamp(58px, 17vw, 72px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 235 174 / 45%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #e6ca82 0, #bd994d 42%, #85642c 100%);
+  box-shadow: 0 4px 11px rgb(0 0 0 / 40%), inset 0 1px 3px rgb(255 242 194 / 55%), inset 0 -3px 5px rgb(92 62 19 / 45%);
+  color: #715321;
+  transform: translate(-50%, -50%);
+  transition: opacity 650ms ease, transform 800ms ease;
+}
+
+.wax-seal::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(104 76 31 / 45%);
+  border-radius: inherit;
+  content: "";
+}
+
+.wax-seal span {
+  font-size: 1.3rem;
+  text-shadow: 0 1px rgb(255 231 164 / 55%);
+}
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 360px);
+  padding: 6px;
+  border: 1px solid rgb(201 166 90 / 50%);
+  background: #f2eadb;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12%) scale(0.96);
+  transition: transform 1500ms cubic-bezier(0.18, 0.75, 0.2, 1), opacity 900ms ease;
+}
+
+.letter img {
+  display: block;
+  width: 100%;
+  max-height: 72svh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.scene.is-open .envelope-flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+  transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1), z-index 0s;
+}
+
+.scene.is-open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.scene.is-open .letter {
+  z-index: 6;
+  opacity: 1;
+  transform: translate(-50%, -55%) scale(1);
+  transition-delay: 350ms, 350ms;
+}
+
+.scene.is-open .envelope {
+  cursor: default;
+}
+
+@media (max-width: 420px) {
+  .scene {
+    height: min(60vh, 400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
